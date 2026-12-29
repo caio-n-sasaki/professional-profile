@@ -276,9 +276,9 @@ const companyLinks = {
 
 const skills = ['C#', '.NET', 'JavaScript', 'React', 'Python', 'SQL', 'WPF', 'WinUI 3', 'Git', 'Power BI', 'Claude Code', 'Copilot Fusion'];
 const samsungApps = [
-  { name: 'Samsung Pass', image: '/samsung-pass.png' },
-  { name: 'Samsung Gallery', image: '/samsung-gallery.png' },
-  { name: 'Galaxy Book Experience', image: '/galaxy-book-experience.png' },
+  { name: 'Samsung Pass', image: `${process.env.PUBLIC_URL}/samsung-pass.png` },
+  { name: 'Samsung Gallery', image: `${process.env.PUBLIC_URL}/samsung-gallery.png` },
+  { name: 'Galaxy Book Experience', image: `${process.env.PUBLIC_URL}/galaxy-book-experience.png` },
 ];
 const honeywellReaderUrl = 'https://automation.honeywell.com/br/pt/products/productivity-solutions/mobile-computers/rfid/readers/if1c-rfid-reader';
 

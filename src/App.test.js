@@ -76,9 +76,9 @@ test('identifies SiDi as a Samsung development institute and shows its apps', ()
 
   expect(container).toHaveTextContent(/instituto de desenvolvimento de software da Samsung/i);
   expect(Array.from(container.querySelectorAll('.samsung-app img')).map((image) => image.getAttribute('src'))).toEqual([
-    '/samsung-pass.png',
-    '/samsung-gallery.png',
-    '/galaxy-book-experience.png',
+    `${process.env.PUBLIC_URL}/samsung-pass.png`,
+    `${process.env.PUBLIC_URL}/samsung-gallery.png`,
+    `${process.env.PUBLIC_URL}/galaxy-book-experience.png`,
   ]);
 });
 

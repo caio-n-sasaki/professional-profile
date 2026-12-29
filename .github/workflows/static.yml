@@ -4,10 +4,10 @@ on:
   push:
     branches:
       - main
-
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -20,62 +20,71 @@ jobs:
   deploy:
     name: Build and Deploy
     runs-on: ubuntu-latest
-
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      # 1. Checkout do repositório
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      # 2. Configurar Node.js
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: 24
           cache: npm
 
-      # 3. Instalar dependências
       - name: Install dependencies
         run: npm ci
 
-      # 4. Compilar o React
+      - name: Run tests
+        run: npm test -- --watchAll=false
+
       - name: Build React application
         run: npm run build
         env:
           CI: false
 
-      # 5. Verificar arquivos gerados
       - name: Verify production build
         run: |
-          echo "Checking build directory..."
-          ls -la build
+          set -euo pipefail
+          test -s build/index.html
+          test -n "$(find build/static/js -type f -name '*.js' -print -quit)"
+          test -n "$(find build/static/css -type f -name '*.css' -print -quit)"
+          grep -Fq '/professional-profile/static/' build/index.html
+          echo "Verified build/index.html and base-path JavaScript/CSS assets."
 
-          echo "Checking index.html..."
-          test -f build/index.html
-
-          echo "Checking static assets..."
-          ls -la build/static
-
-          echo "Build verification completed!"
-
-      # 6. Configurar GitHub Pages
       - name: Setup GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
-      # 7. Enviar somente a pasta build
-      - name: Upload build artifact
-        uses: actions/upload-pages-artifact@v4
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
         with:
-          path: './build'
+          path: ./build
 
-      # 8. Publicar no GitHub Pages
+      - name: Download Pages artifact for verification
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/pages-artifact
+
+      - name: Verify uploaded Pages artifact
+        run: |
+          set -euo pipefail
+          artifact="$RUNNER_TEMP/pages-artifact/artifact.tar"
+          files="$RUNNER_TEMP/pages-artifact-files.txt"
+          test -s "$artifact"
+          tar -tf "$artifact" > "$files"
+          grep -Fxq './index.html' "$files"
+          grep -Eq '^\./static/js/[^/]+\.js$' "$files"
+          grep -Eq '^\./static/css/[^/]+\.css$' "$files"
+          echo "Verified index.html and static JS/CSS files at the artifact root."
+
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
-      # 9. Mostrar URL publicada
       - name: Show deployment URL
-        run: echo "Site published at ${{ steps.deployment.outputs.page_url }}"
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: echo "Site published at $PAGE_URL"
