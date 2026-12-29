@@ -6,7 +6,7 @@ const content = {
     nav: [
       ['about', 'Sobre'],
       ['experience', 'Experiência'],
-      ['expertise', 'Especialidades'],
+      ['expertise', 'Áreas de atuação'],
       ['contact', 'Contato'],
     ],
     availability: 'Aberto a novas oportunidades',
@@ -76,8 +76,11 @@ const content = {
         place: 'Itajubá, MG',
         title: 'Estagiário — Analista de QA',
         period: 'Ago 2021 — Out 2021',
-        description: 'Execução e documentação de testes manuais exploratórios, validação de funcionalidades e atendimento às demandas de clientes.',
-        highlights: ['Colaborei para a qualidade, usabilidade e redução de bugs da plataforma.'],
+        description: 'Atuei em QA de um ERP, executando e documentando testes manuais exploratórios e conversando diretamente com clientes para entender suas solicitações e necessidades, que poderiam se transformar em requisitos.',
+        highlights: [
+          'O time de Qualidade registrava solicitações de mudança e bugs — reportados pelos clientes ou identificados durante os testes — como tarefas para desenvolvimento; após a implementação, a Qualidade validava as alterações.',
+          'Colaborei para a qualidade, usabilidade e redução de bugs da plataforma.',
+        ],
         tags: ['QA', 'Testes exploratórios', 'Documentação'],
       },
       {
@@ -94,8 +97,8 @@ const content = {
       },
     ],
     expertiseLabel: 'O que eu faço',
-    expertiseTitle: 'Especialidades',
-    expertiseSubtitle: 'Uma base versátil para criar soluções do início ao fim.',
+    expertiseTitle: 'Áreas de atuação',
+    expertiseSubtitle: 'Áreas com as quais mais me identifico e nas quais tenho experiência.',
     specialties: [
       { number: '01', title: 'Desenvolvimento desktop', text: 'Aplicações Windows com foco em experiência do usuário, arquitetura sustentável e acessibilidade.', tags: 'C# · .NET · WPF · WinUI 3' },
       { number: '02', title: 'Desenvolvimento web & APIs', text: 'Interfaces, serviços e integrações que conectam produtos e plataformas.', tags: 'React · JavaScript · REST · .NET' },
@@ -135,7 +138,7 @@ const content = {
     nav: [
       ['about', 'About'],
       ['experience', 'Experience'],
-      ['expertise', 'Expertise'],
+      ['expertise', 'Focus areas'],
       ['contact', 'Contact'],
     ],
     availability: 'Open to new opportunities',
@@ -206,8 +209,11 @@ const content = {
         place: 'Itajubá, MG, Brazil',
         title: 'QA Analyst Intern',
         period: 'Aug 2021 — Oct 2021',
-        description: 'Performed and documented manual exploratory tests, validated new features, and handled client feedback.',
-        highlights: ['Helped improve platform quality, usability, and bug prevention.'],
+        description: 'Worked in QA for an ERP, performing and documenting manual exploratory tests and speaking directly with customers to understand requests and needs that could become requirements.',
+        highlights: [
+          'The QA team logged change requests and bugs — reported by customers or found during testing — as development tasks; QA then validated the implemented changes.',
+          'Helped improve platform quality, usability, and bug prevention.',
+        ],
         tags: ['QA', 'Exploratory testing', 'Documentation'],
       },
       {
@@ -224,8 +230,8 @@ const content = {
       },
     ],
     expertiseLabel: 'What I do',
-    expertiseTitle: 'Areas of expertise',
-    expertiseSubtitle: 'A versatile foundation for building solutions from end to end.',
+    expertiseTitle: 'Areas of focus',
+    expertiseSubtitle: 'The areas I identify with most and where I have experience.',
     specialties: [
       { number: '01', title: 'Desktop development', text: 'Windows applications focused on user experience, maintainable architecture, and accessibility.', tags: 'C# · .NET · WPF · WinUI 3' },
       { number: '02', title: 'Web & API development', text: 'Interfaces, services, and integrations that connect products and platforms.', tags: 'React · JavaScript · REST · .NET' },
@@ -429,10 +435,11 @@ function App() {
             <div className="art-grid" />
             <div className="art-topline"><span>PROFILE / 2026</span><span>01 — 05</span></div>
             <div className="portrait-card">
-              <div className="portrait-glow" />
-              <span className="portrait-initials">CS</span>
-              <span className="portrait-caption">CAIO<br />SASAKI</span>
-              <span className="portrait-spark">✳</span>
+              <img
+                className="portrait-image"
+                src={`${process.env.PUBLIC_URL}/caio-sasaki-profile.jpg`}
+                alt="Caio Sasaki"
+              />
             </div>
             <div className="floating-card experience-card"><strong>5<span>+</span></strong><span>{t.years}</span></div>
             <div className="floating-card focus-card"><span className="focus-icon">{'{ }'}</span><span>{t.focus}<strong>C# & .NET</strong></span></div>
