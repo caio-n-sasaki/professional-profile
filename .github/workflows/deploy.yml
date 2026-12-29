@@ -13,12 +13,11 @@ permissions:
   id-token: write
 
 concurrency:
-  group: github-pages
+  group: pages
   cancel-in-progress: false
 
 jobs:
   deploy:
-    name: Build and Deploy
     runs-on: ubuntu-latest
 
     environment:
@@ -26,38 +25,29 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      # 1. Checkout do repositório
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      # 2. Configurar Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: 20
           cache: npm
 
-      # 3. Instalar dependências
       - name: Install dependencies
         run: npm ci
 
-      # 4. Compilar o React
-      - name: Build React application
+      - name: Build React
         run: npm run build
-        env:
-          CI: false
 
-      # 5. Configurar GitHub Pages
-      - name: Setup GitHub Pages
+      - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      # 6. Enviar arquivos compilados
-      - name: Upload build artifact
+      - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:
           path: './build'
 
-      # 7. Publicar no GitHub Pages
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
