@@ -11,12 +11,12 @@ const content = {
     ],
     availability: 'Aberto a novas oportunidades',
     role: 'Desenvolvedor de software',
-    headline: <>Desenvolvedor<br /><span>C# / .NET</span></>,
-    intro: 'Sou Caio Sasaki, desenvolvedor com mais de 5 anos de experiência e foco principal em C#/.NET. Também posso contribuir em Qualidade de Software, especialmente com testes manuais e exploratórios.',
+    headline: <>Desenvolvedor<br /><span>.NET</span></>,
+    intro: 'Sou Caio Sasaki, desenvolvedor .NET com mais de 5 anos de experiência em aplicações desktop e soluções backend. Trabalho com C# no ecossistema .NET para criar e manter produtos e integrações.',
     contact: 'Vamos conversar',
     experienceCta: 'Conheça minha trajetória',
     location: 'Itajubá, MG · Brasil',
-    citizenship: 'Brasileiro · baseado no Brasil',
+    citizenship: 'Brasileiro · localizado no Brasil',
     relocation: 'Disponível para mudança',
     immediateStart: 'Início imediato',
     years: 'anos de experiência',
@@ -24,7 +24,7 @@ const content = {
     aboutLabel: 'Um pouco sobre mim',
     aboutTitle: 'Tecnologia com propósito, atenção aos detalhes e impacto real.',
     aboutBody: 'Formado em Sistemas de Informação pela UNIFEI, comecei minha trajetória profissional em 2020. Desde então, colaborei com equipes no Brasil e no exterior para entregar produtos usados por milhares de pessoas.',
-    aboutBody2: 'Além do desenvolvimento, estou aberto a oportunidades em Qualidade de Software, com experiência em testes manuais e exploratórios. Gosto de colaborar com equipes diversas e de entender problemas de ponta a ponta.',
+    aboutBody2: 'Além de oportunidades em desenvolvimento .NET, estou aberto a vagas de Qualidade de Software e Análise de Dados. Tenho experiência com testes manuais e exploratórios, além de análise de dados, relatórios e visualização de informações. Gosto de colaborar com equipes diversas e de entender problemas de ponta a ponta.',
     experienceLabel: 'Minha trajetória',
     experienceTitle: 'Experiência profissional',
     experienceSubtitle: 'Projetos, produtos e resultados que marcaram meu caminho.',
@@ -142,8 +142,8 @@ const content = {
     ],
     availability: 'Open to new opportunities',
     role: 'Software developer',
-    headline: <>Software developer<br /><span>C# / .NET</span></>,
-    intro: "I'm Caio Sasaki, a developer with 5+ years of experience and a primary focus on C#/.NET. I can also contribute to software quality, especially manual and exploratory testing.",
+    headline: <><span>.NET</span><br />Developer</>,
+    intro: "I'm Caio Sasaki, a .NET developer with 5+ years of experience building desktop applications and backend solutions. I use C# within the .NET ecosystem to develop and maintain products and integrations.",
     contact: "Let's talk",
     experienceCta: 'Explore my journey',
     location: 'Itajubá, MG · Brazil',
@@ -156,7 +156,7 @@ const content = {
     aboutLabel: 'A little about me',
     aboutTitle: 'Purposeful technology, attention to detail, and real-world impact.',
     aboutBody: 'I hold a degree in Information Systems from UNIFEI and started my professional journey in 2020. Since then, I have collaborated with teams in Brazil and abroad to deliver products used by thousands of people.',
-    aboutBody2: 'Alongside development, I am open to software quality opportunities and bring experience in manual and exploratory testing. I enjoy collaborating with diverse teams and understanding problems end to end.',
+    aboutBody2: 'Alongside .NET development roles, I am also open to opportunities in Software Quality and Data Analysis. I have experience with manual and exploratory testing, as well as data analysis, reporting, and information visualization. I enjoy collaborating with diverse teams and understanding problems end to end.',
     experienceLabel: 'My journey',
     experienceTitle: 'Professional experience',
     experienceSubtitle: 'Projects, products, and results that have shaped my career.',
@@ -406,7 +406,7 @@ function App() {
         <section className="hero section-wrap" aria-labelledby="hero-title">
           <div className="hero-copy">
             <div className="availability"><span className="availability-dot" />{t.availability}</div>
-            <p className="eyebrow">{t.role} <span>·</span> C# / .NET</p>
+            <p className="eyebrow">{t.role} <span>·</span> .NET</p>
             <h1 id="hero-title">{t.headline}</h1>
             <p className="hero-intro"><HighlightText text={t.intro} /></p>
             <div className="hero-actions">
@@ -431,7 +431,7 @@ function App() {
 
           <div className="hero-art" aria-label={language === 'pt' ? 'Cartão de apresentação de Caio Sasaki' : 'Caio Sasaki profile card'}>
             <div className="art-grid" />
-            <div className="art-topline"><span>PROFILE / 2026</span><span>01 — 05</span></div>
+            <div className="art-topline"><span>PROFILE / 2026</span></div>
             <div className="portrait-card">
               <img
                 className="portrait-image"

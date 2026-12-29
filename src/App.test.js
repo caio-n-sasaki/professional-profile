@@ -9,13 +9,16 @@ test('renders the profile in Portuguese and switches to English', async () => {
     'src',
     `${process.env.PUBLIC_URL}/caio-sasaki-profile.jpg`
   );
-  expect(screen.getByRole('heading', { name: /Desenvolvedor.*C# \/ \.NET/i })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /Desenvolvedor.*\.NET/i })).toBeInTheDocument();
+  expect(document.body).toHaveTextContent(/desenvolvedor \.NET com mais de 5 anos.*aplicações desktop e soluções backend/i);
   expect(screen.getByRole('link', { name: 'Áreas de atuação' })).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: 'Áreas de atuação' })).toBeInTheDocument();
   expect(screen.getByText(/Engenheiro de Aplicativos em Computação/i)).toBeInTheDocument();
-  expect(screen.getByText('Brasileiro · baseado no Brasil')).toBeInTheDocument();
+  expect(screen.getByText('Brasileiro · localizado no Brasil')).toBeInTheDocument();
   expect(document.body).toHaveTextContent(/conversando diretamente com clientes.*requisitos/i);
   expect(document.body).toHaveTextContent(/bugs.*reportados pelos clientes.*identificados durante os testes.*Qualidade validava as alterações/i);
+  expect(document.body).toHaveTextContent(/vagas de Qualidade de Software e Análise de Dados/i);
+  expect(document.body).toHaveTextContent(/análise de dados, relatórios e visualização de informações/i);
   expect(screen.getByText('Disponível para mudança')).toBeInTheDocument();
   expect(screen.getByText('Início imediato')).toBeInTheDocument();
   expect(screen.queryByText(/visa sponsorship/i)).not.toBeInTheDocument();
@@ -24,9 +27,12 @@ test('renders the profile in Portuguese and switches to English', async () => {
 
   await userEvent.click(screen.getByRole('button', { name: 'EN' }));
 
-  expect(screen.getByRole('heading', { name: /Software developer.*C# \/ \.NET/i })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /\.NET.*Developer/i })).toBeInTheDocument();
+  expect(document.body).toHaveTextContent(/\.NET developer with 5\+ years of experience building desktop applications and backend solutions/i);
   expect(document.body).toHaveTextContent(/speaking directly with customers.*requirements/i);
   expect(document.body).toHaveTextContent(/QA team logged change requests and bugs.*reported by customers.*found during testing.*validated the implemented changes/i);
+  expect(document.body).toHaveTextContent(/opportunities in Software Quality and Data Analysis/i);
+  expect(document.body).toHaveTextContent(/data analysis, reporting, and information visualization/i);
   expect(screen.getByRole('link', { name: 'Focus areas' })).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: 'Areas of focus' })).toBeInTheDocument();
   expect(screen.getByText(/Computer Applications Engineer/i)).toBeInTheDocument();

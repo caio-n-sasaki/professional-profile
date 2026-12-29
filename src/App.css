@@ -360,15 +360,15 @@
 }
 
 .experience-card {
-  top: 107px;
+  top: 40px;
   left: 4%;
-  gap: 10px;
-  padding: 13px 15px;
+  gap: 8px;
+  padding: 9px 12px;
 }
 
 .experience-card strong {
   font-family: var(--font-display);
-  font-size: 34px;
+  font-size: 30px;
   font-weight: 500;
   letter-spacing: -0.07em;
 }
@@ -378,7 +378,7 @@
 }
 
 .experience-card > span {
-  max-width: 76px;
+  max-width: 64px;
   color: var(--muted);
   font-size: 9px;
   line-height: 1.4;
@@ -386,7 +386,7 @@
 
 .focus-card {
   right: 0;
-  bottom: 95px;
+  bottom: 39px;
   gap: 11px;
   padding: 12px 15px;
 }
@@ -1130,7 +1130,16 @@
   }
 
   .hero-art {
-    min-height: 360px;
+    min-height: clamp(320px, 92vw, 360px);
+  }
+
+  .portrait-card {
+    width: clamp(175px, 55vw, 205px);
+    height: clamp(225px, 72vw, 270px);
+  }
+
+  .art-side-note {
+    display: none;
   }
 
   .experience-card {
@@ -1337,6 +1346,26 @@
   .back-to-top {
     margin-left: auto;
     font-size: 9px;
+  }
+}
+
+@media (max-width: 720px) and (min-width: 601px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+
+  .art-side-note {
+    display: none;
+  }
+
+  .hero-art {
+    min-height: clamp(360px, 58vw, 430px);
+  }
+
+  .portrait-card {
+    width: clamp(205px, 38vw, 250px);
+    height: clamp(270px, 52vw, 316px);
   }
 }
 
