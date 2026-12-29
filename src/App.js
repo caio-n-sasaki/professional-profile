@@ -505,7 +505,7 @@ function App() {
                     {t.robokCompany}<ArrowIcon diagonal />
                   </a>
                   <p className="experience-description">{language === 'pt' ? 'Manutenção e organização de código em sistemas de robótica autônoma. 6º lugar na RoboCup LARC 2016.' : 'Maintained and organized code for autonomous robotics systems. Placed 6th at RoboCup LARC 2016.'}</p>
-                  <div className="tag-list"><span className="tag">C++</span><span className="tag">Qt</span><span className="tag">OpenCV</span></div>
+                  <div className="tag-list"><span className="tag">C++</span><span className="tag">Qt Creator</span><span className="tag">OpenCV</span></div>
                   <ExperienceVideo videoId="KKPaxSwrz8M" label={t.robokVideoLabel} description={t.robokVideoDescription} title={t.robokVideoTitle} />
                 </div>
               </article>
