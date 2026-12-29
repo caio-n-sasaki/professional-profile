@@ -128,8 +128,7 @@ const content = {
     contactTitle: 'Vamos conversar?',
     contactBody: 'Estou aberto a novas oportunidades de trabalho, networking e novos desafios. Vamos conversar.',
     email: 'Enviar um e-mail',
-    phoneLabel: 'Celular',
-    whatsappLabel: 'WhatsApp',
+    phoneWhatsappLabel: 'Celular / WhatsApp',
     downloadCv: 'Baixar currículo ATS (DOCX)',
     footer: 'Feito com cuidado por Caio Sasaki.',
     backToTop: 'Voltar ao topo',
@@ -261,8 +260,7 @@ const content = {
     contactTitle: "Let's talk.",
     contactBody: "I'm open to job opportunities, networking, and new challenges. Let's connect.",
     email: 'Send an email',
-    phoneLabel: 'Mobile',
-    whatsappLabel: 'WhatsApp',
+    phoneWhatsappLabel: 'Phone / WhatsApp',
     downloadCv: 'Download ATS-friendly resume (DOCX)',
     footer: 'Made with care by Caio Sasaki.',
     backToTop: 'Back to top',
@@ -556,8 +554,7 @@ function App() {
           <a className="button button-light" href="mailto:caio.n.sasaki@gmail.com">{t.email}<ArrowIcon diagonal /></a>
           <div className="contact-links">
             <a href="mailto:caio.n.sasaki@gmail.com">caio.n.sasaki@gmail.com<ArrowIcon diagonal /></a>
-            <a href="tel:+5535988125922">{t.phoneLabel}: +55 (35) 98812-5922<ArrowIcon diagonal /></a>
-            <a href="https://wa.me/5535988125922" target="_blank" rel="noreferrer">{t.whatsappLabel}: +55 (35) 98812-5922<ArrowIcon diagonal /></a>
+            <a href="https://wa.me/5535988125922" target="_blank" rel="noreferrer">{t.phoneWhatsappLabel}: +55 (35) 98812-5922<ArrowIcon diagonal /></a>
             <a href="https://www.linkedin.com/in/caio-noriyuki-sasaki-8358b2216/" target="_blank" rel="noreferrer">LinkedIn<ArrowIcon diagonal /></a>
           </div>
         </section>

@@ -20,8 +20,7 @@ test('renders the profile in Portuguese and switches to English', async () => {
   expect(screen.getByText('Início imediato')).toBeInTheDocument();
   expect(screen.queryByText(/visa sponsorship/i)).not.toBeInTheDocument();
   expect(screen.getByRole('link', { name: /Baixar currículo ATS/i })).toHaveAttribute('href', 'cv-caio-sasaki-ats-pt.docx');
-  expect(screen.getByRole('link', { name: /Celular: \+55 \(35\) 98812-5922/i })).toHaveAttribute('href', 'tel:+5535988125922');
-  expect(screen.getByRole('link', { name: /WhatsApp: \+55 \(35\) 98812-5922/i })).toHaveAttribute('href', 'https://wa.me/5535988125922');
+  expect(screen.getByRole('link', { name: /Celular \/ WhatsApp: \+55 \(35\) 98812-5922/i })).toHaveAttribute('href', 'https://wa.me/5535988125922');
 
   await userEvent.click(screen.getByRole('button', { name: 'EN' }));
 
@@ -35,6 +34,7 @@ test('renders the profile in Portuguese and switches to English', async () => {
   expect(screen.getByText('Open to relocation')).toBeInTheDocument();
   expect(screen.getByText('Available immediately')).toBeInTheDocument();
   expect(screen.getByText(/International roles require visa sponsorship \/ a work permit/)).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /Phone \/ WhatsApp: \+55 \(35\) 98812-5922/i })).toHaveAttribute('href', 'https://wa.me/5535988125922');
   expect(screen.getByRole('link', { name: /Download ATS-friendly resume/i })).toHaveAttribute('href', 'cv-caio-sasaki-ats-en.docx');
 });
 

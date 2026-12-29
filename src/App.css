@@ -20,6 +20,7 @@
   display: inline-flex;
   align-items: center;
   gap: 11px;
+  color: var(--accent-dark);
   text-decoration: none;
 }
 
@@ -188,12 +189,13 @@
   max-width: 475px;
   margin: 24px 0 0;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.8;
 }
 
 .keyword-highlight {
   color: var(--ink);
+  font-size: 1.04em;
   font-weight: 700;
   background: linear-gradient(transparent 62%, var(--accent) 62%);
 }
@@ -471,7 +473,7 @@
 .about-paragraphs p {
   margin: 2px 0 15px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.85;
 }
 
@@ -505,7 +507,7 @@
   max-width: 300px;
   margin: 0 0 6px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.7;
 }
 
@@ -578,7 +580,7 @@
   gap: 5px;
   margin: 5px 0 14px;
   color: var(--accent-dark);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   text-decoration: none;
 }
@@ -597,7 +599,7 @@
   max-width: 650px;
   margin: 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.7;
 }
 
@@ -655,7 +657,7 @@
   margin: 14px 0 18px;
   padding-left: 17px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.65;
 }
 
@@ -696,7 +698,7 @@
 .video-caption p {
   margin: 7px 0 13px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.65;
 }
 
@@ -765,7 +767,7 @@
 .specialty-card p {
   margin: 0 0 20px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.7;
 }
 
@@ -828,7 +830,7 @@
 .education-block p {
   margin: 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .education-year {
@@ -883,7 +885,7 @@
   max-width: 440px;
   margin: 20px 0 24px;
   color: #f1f0e9b3;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.8;
 }
 
@@ -927,7 +929,7 @@
 
 .contact-links a {
   color: #f1f0e9c7;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .contact-links .arrow-icon {
@@ -1106,7 +1108,7 @@
   }
 
   .hero-intro {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .hero-actions {
@@ -1154,7 +1156,7 @@
   }
 
   .about-paragraphs p {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .about-asterisk {
@@ -1179,7 +1181,7 @@
 
   .section-heading > p {
     margin-top: 13px;
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .experience-item {
@@ -1221,7 +1223,7 @@
 
   .experience-description,
   .experience-details ul {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .tag-list {
@@ -1280,7 +1282,7 @@
   }
 
   .education-block p {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .education-year {
@@ -1304,7 +1306,7 @@
   }
 
   .contact-section > p {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .contact-decoration {
