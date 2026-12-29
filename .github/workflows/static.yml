@@ -26,38 +26,56 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      # Checkout do repositório
+      # 1. Checkout do repositório
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # Configurar Node.js
+      # 2. Configurar Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: npm
 
-      # Instalar dependências
+      # 3. Instalar dependências
       - name: Install dependencies
         run: npm ci
 
-      # Compilar React
+      # 4. Compilar o React
       - name: Build React application
         run: npm run build
         env:
           CI: false
 
-      # Configurar GitHub Pages
+      # 5. Verificar arquivos gerados
+      - name: Verify production build
+        run: |
+          echo "Checking build directory..."
+          ls -la build
+
+          echo "Checking index.html..."
+          test -f build/index.html
+
+          echo "Checking static assets..."
+          ls -la build/static
+
+          echo "Build verification completed!"
+
+      # 6. Configurar GitHub Pages
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
 
-      # Publicar somente a pasta build
+      # 7. Enviar somente a pasta build
       - name: Upload build artifact
         uses: actions/upload-pages-artifact@v4
         with:
           path: './build'
 
-      # Deploy para GitHub Pages
+      # 8. Publicar no GitHub Pages
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      # 9. Mostrar URL publicada
+      - name: Show deployment URL
+        run: echo "Site published at ${{ steps.deployment.outputs.page_url }}"
