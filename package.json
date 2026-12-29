@@ -1,7 +1,7 @@
 {
   "name": "professional-profile",
   "version": "0.1.0",
-  "homepage": "https://SEU-USUARIO.github.io/professional-profile/",
+  "homepage": "https://caio-n-sasaki.github.io/professional-profile/",
   "private": true,
   "dependencies": {
     "@testing-library/dom": "^10.4.2",
