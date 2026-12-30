@@ -130,7 +130,9 @@ const content = {
     email: 'Enviar um e-mail',
     phoneWhatsappLabel: 'Celular / WhatsApp',
     downloadCv: 'Baixar currículo ATS (DOCX)',
-    footer: 'Feito com cuidado por Caio Sasaki.',
+    footer: 'Feito por Caio Sasaki.',
+    visitorCounterLabel: 'visitas',
+    visitorCounterAlt: 'Ver estatísticas públicas de visitas',
     backToTop: 'Voltar ao topo',
   },
   en: {
@@ -262,7 +264,9 @@ const content = {
     email: 'Send an email',
     phoneWhatsappLabel: 'Phone / WhatsApp',
     downloadCv: 'Download ATS-friendly resume (DOCX)',
-    footer: 'Made with care by Caio Sasaki.',
+    footer: 'Made by Caio Sasaki.',
+    visitorCounterLabel: 'views',
+    visitorCounterAlt: 'View public visitor statistics',
     backToTop: 'Back to top',
   },
 };
@@ -374,6 +378,9 @@ function ExperienceVideo({ videoId, startAt, label, description, title }) {
 function App() {
   const [language, setLanguage] = useState('pt');
   const t = content[language];
+  const visitorCounterPath = encodeURIComponent('https://caio-n-sasaki.github.io/professional-profile/');
+  const visitorCounterUrl = `https://api.visitorbadge.io/api/visitors?path=${visitorCounterPath}&label=visitas&labelColor=%23343a35&countColor=%2375a878&style=flat`;
+  const visitorStatsUrl = `https://visitorbadge.io/status?path=${visitorCounterPath}`;
 
   useEffect(() => {
     document.documentElement.lang = language === 'pt' ? 'pt-BR' : 'en';
@@ -562,7 +569,18 @@ function App() {
 
       <footer className="site-footer section-wrap">
         <a className="wordmark footer-wordmark" href="#top"><span className="wordmark-mark">C<span>.</span></span><span className="wordmark-name">CAIO SASAKI</span></a>
-        <span>{t.footer}</span>
+        <span className="footer-credit">
+          {t.footer}
+          <a className="visitor-counter" href={visitorStatsUrl} target="_blank" rel="noreferrer" aria-label={t.visitorCounterAlt}>
+            <span className="visitor-counter-badge" aria-hidden="true">
+              <span className="visitor-counter-label" style={{ fontSize: '10px' }}>{t.visitorCounterLabel}</span>
+              <span className="visitor-counter-value">
+                <span>—</span>
+                <img src={visitorCounterUrl} alt="" referrerPolicy="no-referrer" />
+              </span>
+            </span>
+          </a>
+        </span>
         <a className="back-to-top" href="#top">{t.backToTop}<span>↑</span></a>
       </footer>
     </div>

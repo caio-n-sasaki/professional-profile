@@ -24,6 +24,18 @@ test('renders the profile in Portuguese and switches to English', async () => {
   expect(screen.queryByText(/visa sponsorship/i)).not.toBeInTheDocument();
   expect(screen.getByRole('link', { name: /Baixar currículo ATS/i })).toHaveAttribute('href', 'cv-caio-sasaki-ats-pt.docx');
   expect(screen.getByRole('link', { name: /Celular \/ WhatsApp: \+55 \(35\) 98812-5922/i })).toHaveAttribute('href', 'https://wa.me/5535988125922');
+  expect(screen.getByRole('link', { name: 'Ver estatísticas públicas de visitas' })).toHaveAttribute(
+    'href',
+    'https://visitorbadge.io/status?path=https%3A%2F%2Fcaio-n-sasaki.github.io%2Fprofessional-profile%2F'
+  );
+  expect(screen.getByRole('link', { name: 'Ver estatísticas públicas de visitas' }).querySelector('img')).toHaveAttribute(
+    'src',
+    'https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fcaio-n-sasaki.github.io%2Fprofessional-profile%2F&label=visitas&labelColor=%23343a35&countColor=%2375a878&style=flat'
+  );
+  expect(screen.getByRole('link', { name: 'Ver estatísticas públicas de visitas' }).querySelector('img')).toHaveAttribute(
+    'referrerPolicy',
+    'no-referrer'
+  );
 
   await userEvent.click(screen.getByRole('button', { name: 'EN' }));
 
@@ -42,6 +54,10 @@ test('renders the profile in Portuguese and switches to English', async () => {
   expect(screen.getByText(/International roles require visa sponsorship \/ a work permit/)).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /Phone \/ WhatsApp: \+55 \(35\) 98812-5922/i })).toHaveAttribute('href', 'https://wa.me/5535988125922');
   expect(screen.getByRole('link', { name: /Download ATS-friendly resume/i })).toHaveAttribute('href', 'cv-caio-sasaki-ats-en.docx');
+  expect(screen.getByRole('link', { name: 'View public visitor statistics' }).querySelector('img')).toHaveAttribute(
+    'src',
+    'https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fcaio-n-sasaki.github.io%2Fprofessional-profile%2F&label=visitas&labelColor=%23343a35&countColor=%2375a878&style=flat'
+  );
 });
 
 test('links each featured employer to its website', () => {
